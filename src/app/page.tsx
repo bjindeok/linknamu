@@ -1,17 +1,12 @@
-import LinkCard from "@/components/LinkCard";
+import LinkList from "@/components/LinkList";
 import ProfileHeader from "@/components/ProfileHeader";
+import { links } from "@/lib/links";
 
 const profile = {
   name: "배진덕",
   bio: "우주 최강 늘보|요즘 AI 개발에 관심이 많아요",
   imageUrl: "https://placehold.co/160X160/orange/white",
 };
-
-const links = [
-  { id: "github", title: "GitHub", url: "https://github.com" },
-  { id: "linkedin", title: "LinkedIn", url: "https://www.linkedin.com" },
-  { id: "blog", title: "Blog", url: "https://example.com" },
-];
 
 export default function Home() {
   return (
@@ -27,13 +22,7 @@ export default function Home() {
       />
       <div className="relative flex w-full max-w-md flex-col items-center">
         <ProfileHeader {...profile} />
-        <ul className="mt-12 flex w-full flex-col gap-4 sm:gap-5">
-          {links.map((link) => (
-            <li key={link.id}>
-              <LinkCard title={link.title} url={link.url} />
-            </li>
-          ))}
-        </ul>
+        <LinkList links={links} />
       </div>
     </main>
   );
